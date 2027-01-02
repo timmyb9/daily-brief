@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sports Brief">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F2F1EC">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" href="apple-touch-icon.png?v=2">
+<title>The Daily Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F2F1EC;--card:#FFFFFF;--ink:#121417;--muted:#5B6068;--sub:#3D4148;--line:#ECEAE3;--soft:#F7F6F2;--blue:#2563EB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 16px 40px;display:flex;flex-direction:column;gap:16px}
+.cond{font-family:'Barlow Condensed',sans-serif}
+.lbl{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sec{padding:8px 4px 0}
+.card{background:var(--card);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.head{display:flex;align-items:center;gap:12px}
+.head .t{flex:1;display:flex;flex-direction:column;min-width:0}
+.head h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;line-height:1.1}
+.head .s{font-size:13px;color:var(--muted)}
+.logo{width:44px;height:44px;object-fit:contain;flex-shrink:0}
+.badge{font-family:'Barlow Condensed',sans-serif;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;width:44px;height:44px;font-size:15px}
+.res{text-align:right;display:flex;flex-direction:column}
+.res b{font-family:'Barlow Condensed',sans-serif;font-size:17px}
+.res b.L{color:var(--muted)}
+.res span{font-size:12px;color:var(--muted)}
+.bul{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+.bul p{margin:0;font-size:15px;line-height:1.45}
+.src{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.bul.nw .src::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.tag{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:var(--bg);color:var(--sub)}
+.pl{font-weight:600}
+.pn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;color:var(--sub);background:var(--bg);border-radius:4px;padding:1px 5px;margin-left:5px;letter-spacing:.02em;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.box{background:var(--soft);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.box .lbl{font-size:11px}
+.sl{display:flex;justify-content:space-between;font-family:'Barlow Condensed',sans-serif;font-size:18px}
+.sl.lose{color:var(--muted)} .sl.win{font-weight:700}
+.gd{background:#121417;color:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.gd ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45}
+.gd li b{color:#FFCD00}
+.gd .pn{background:#2A2D33;color:#E7E8EA}
+.recap ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
+.perf{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:8px}
+.perf b{font-family:'Barlow Condensed',sans-serif;font-size:16px;white-space:nowrap}
+.strow{display:grid;grid-template-columns:28px minmax(0,1fr) 56px 56px;padding:8px 10px;border-radius:8px;font-size:14px}
+.strow.me{background:#FFF4C2;font-weight:700}
+.strow.h{padding:0 10px 4px;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.strow span:nth-child(n+3){text-align:right}
+.game{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+.game .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.game .m{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700}
+.game .tm{font-size:12px;color:var(--muted)}
+.game .w{font-size:13px;color:var(--sub)}
+.lg{display:flex;gap:12px;padding:14px 0}
+.lg+.lg{border-top:1px solid var(--line)}
+.lg .k{width:44px;flex-shrink:0;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--muted)}
+.lg ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4}
+.ew{display:flex;gap:10px;align-items:flex-start;padding:12px 0}
+.ew+.ew{border-top:1px solid var(--line)}
+.sport{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;flex-shrink:0;min-width:34px;text-align:center;color:#fff}
+details{border-top:1px solid var(--line)}
+details:first-of-type{border-top:none}
+summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:60px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .chev{transition:transform .2s}
+details[open] summary .chev{transform:rotate(180deg)}
+.lb{display:flex;flex-direction:column;background:var(--soft);border-radius:12px;padding:4px 12px;margin-bottom:4px}
+.lb div{display:flex;justify-content:space-between;padding:6px 0;font-family:'Barlow Condensed',sans-serif;font-size:17px}
+.lb div+div{border-top:1px solid #E3E1DA}
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.wk div{border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.wk .d{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.wk .n{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;line-height:1.1}
+.wk .tt{font-size:12px;font-weight:500}
+.cols{display:grid;gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (min-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding-left:28px;padding-right:28px}}
+.wt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.wt .wl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.wc{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--card);border:1px solid #E3E1DA;color:var(--ink);white-space:nowrap}
+.wc i{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.wc span{font-weight:500;color:var(--muted)}
+.wn{font-size:11px;color:var(--muted)}
+.dk .wc{background:#2A2D33;border-color:#3A3E45;color:#fff}
+.dk .wc span,.dk .wn,.dk .wl{color:#C9CCD1}
+.wk .ws{font-size:11px;font-weight:600;opacity:.85;line-height:1.2}
+footer{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:6px;padding:8px 4px 4px">
+<span class="lbl">Saturday · Jan 2</span>
+<h1 class="cond" style="margin:0;font-size:44px;line-height:1;font-weight:700">The Daily Brief</h1>
+<p style="margin:0;font-size:13px;color:var(--muted)">Updated 6:00 AM CT<span id="newc"></span></p>
+</header>
+
+
+<section style="display:flex;flex-direction:column;gap:8px">
+<span class="lbl" style="padding:0 4px">Your teams, next few days</span>
+<div class="wk">
+<div style="background:#E31837;color:#FFFFFF"><span class="d">Today</span><span class="n">Chiefs</span><span class="tt">7:00 PM</span><span class="ws">Peacock</span></div><div style="background:#CE1126;color:#FFFFFF"><span class="d">Today</span><span class="n">Devils</span><span class="tt">8:00 PM</span><span class="ws">ESPN+</span></div><div style="background:#AA0000;color:#FFFFFF"><span class="d">Tomorrow</span><span class="n">49ers</span><span class="tt">3:25 PM</span><span class="ws">YTTV</span></div>
+</div>
+</section>
+
+
+
+
+
+
+
+
+
+
+<div class="cols">
+<div class="col">
+
+<article class="card" style="gap:14px">
+<div class="head"><img class="logo" src="https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png" alt="" style="width:44px;height:44px"><div class="t"><h2>Hawkeye Football</h2><span class="s">10-2 · 1st in Big Ten</span></div></div>
+<div class="two">
+<div class="box"><span class="lbl">Last · Final</span>
+<div class="sl lose"><span>#11 IOWA</span><span>21</span></div><div class="sl win"><span>#3 ND</span><span>34</span></div>
+</div>
+
+</div>
+
+
+<div class="box recap" style="gap:10px;padding:12px">
+<span class="lbl">Recap · L 21–34 at Notre Dame</span>
+<ul><li>Notre Dame won 34-21 behind CJ Carr, who threw for 311 yards and three touchdowns with one interception.</li><li>Nolan James Jr. ran 23 times for 115 yards and Jordan Faison caught eight passes for 133 for the Irish.</li></ul>
+<div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #E3E1DA;padding-top:10px">
+<span class="lbl">Top performers</span>
+<div class="perf"><span><span class="pl">Hank Brown<span class="pn">QB 9</span></span></span><b>16/29, 172 yds, 1 INT</b></div><div class="perf"><span><span class="pl">L.J. Phillips Jr.<span class="pn">RB 21</span></span></span><b>14 CAR, 67 yds, 1 TD</b></div><div class="perf"><span><span class="pl">Reece Vander Zee<span class="pn">WR 2</span></span></span><b>3 REC, 50 yds</b></div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column"><span class="lbl" style="padding-bottom:4px">What people are saying</span><a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxOT2x1NHZ0QlBRczY3Rk9sYTllZjFPcTc2VFhRLWFsM0wyMUJneTY3SE5CQ2Nmb2hWQ1dXZWh3VW42cnllVVk4MkRZZzZjMHF0ZnA1VW5tb29kS1BqN1RUUUpRTWJuTlZCRU5pSnYxZVVHRE5ybmIzb3J6WEREM2dMMVU3OGd3ZDdYUDBkLW1zR0VHNklTb0Nz?oc=5" class="bul" data-id="3802d79223" target="_blank" rel="noopener"><p>Tom Fornelli explains why Kirk Ferentz&#x27;s time at Iowa may be ending, a story that has grown quickly over the past month.</p><span class="src"><span class="tag">Opinion</span>Yahoo Sports · 1h</span></a><a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxPbXJXOElVQ3ZHbVhjYWk5NUt5Yk03NlQyLUdKMUlhUkVuS2J0V2N1ZmRfbkxSc1hDaU5CT05hc0xlMFVUQmRraTdmX3RvaTJQdmhSMnVMT0ZTc3k5ZUhtbHM0cUpDMFVyUkduLTFtUjQzaUZNUWhDcXlEd0ZyMWZlc1NzWkowV08wQUtsTk4zYy1ZT0hqMVpfZUllZWRnajRNRUpWNVd3MWh1b3lqZURDYlRhZVEtTXg2dXA1edIBvAFBVV95cUxQOWlfSXloNmtTZ0Q4VWdlNW5VWGhieENJdEVvcU5aZjJMT0RTdngxS2VzNlpGZmFHRldMdV8yNjdWNFh4OFlSNGRXUmk3LU53bmFfZjFwV1RRSmhETWJJZTBtQjRrNmd6QWJwa2VKblNkczkyam1NREJFTWxTaGthNloxRkhXeDl1ZklsQWQwX3ppRUludnFkRW03dm01dmEwNHBFTHd0MDV1Sk9VMzR2dHhYT21fLXB3ZjFQVw?oc=5" class="bul" data-id="af03fe92c4" target="_blank" rel="noopener"><p>Kirk Ferentz called Iowa&#x27;s failed fake punt a miscommunication, and said the CFP gamble was not supposed to happen.</p><span class="src"><span class="tag">Report</span>FOX Sports · 11h</span></a><a href="https://news.google.com/rss/articles/CBMijAJBVV95cUxOVUJ1UEItckJVUTc5Y01vVUtvVUpwRV9IRHlLTVJRRTd5MGdYVnpkOVZNeVJrMWRObk14UnlfYWZYblZmWTZGYjY4SS13MFZZc3dXRFFUWXJMR0tHSE1ycVk2NHk5bVNBVVlpeDVrbmZLV1lQalZqWjNScTN4cEIxU3dPR19tdHFFMjVwaS1CbXU3eXp2cHg0dVFkUTZMM0VrbzhJcUtrQTdKNjd1WERUNHNSSll4MlF5NHE3NERaRDhhTVRZZXpUWExZcVBRU0l2bDlxbUc5Vjl3TlJxT2JsUGcwVjloenNGMDZkSHp2bDlhT2x3QWVOQ1BjdklLRUUxbUV6YWxWZVlZWXBE?oc=5" class="bul" data-id="d7bcff880e" target="_blank" rel="noopener"><p>Iowa&#x27;s fifth-year captains left a real mark on a standout season, according to The Gazette&#x27;s look at the group.</p><span class="src"><span class="tag">Beat writer</span>The Gazette · 11h</span></a><a href="https://on3.com/teams/iowa-hawkeyes/news/hawkeyes-discuss-loss-to-notre-dame/" class="bul" data-id="49e97ef13a" target="_blank" rel="noopener"><p>Postgame comments came from <span class="pl">Jayden Montgomery<span class="pn">LB 36</span></span>, <span class="pl">L.J. Phillips Jr.<span class="pn">RB 21</span></span>, <span class="pl">Hank Brown<span class="pn">QB 9</span></span>, <span class="pl">Cam Buffington<span class="pn">LB 33</span></span>, <span class="pl">Bryce Hawthorne<span class="pn">DL 96</span></span> and <span class="pl">Deshaun Lee<span class="pn">DB 8</span></span> after the 34-21 loss.</p><span class="src"><span class="tag">Beat writer</span>On3 Hawkeye Report · 12h</span></a></div>
+</article>
+
+<article class="card">
+<span class="lbl" style="color:var(--ink)">Big Ten standings</span>
+<div style="display:flex;flex-direction:column">
+<div class="strow h"><span></span><span>Team</span><span>Conf</span><span>All</span></div>
+<div class="strow"><span class="cond" style="font-size:16px;color:var(--muted)">1</span><span>Indiana</span><span>7-2</span><span style="color:var(--muted)">11-3</span></div><div class="strow me"><span class="cond" style="font-size:16px;color:var(--muted)">2</span><span>Iowa</span><span>7-2</span><span style="color:var(--muted)">11-3</span></div><div class="strow"><span class="cond" style="font-size:16px;color:var(--muted)">3</span><span>UCLA</span><span>7-2</span><span style="color:var(--muted)">11-3</span></div><div class="strow"><span class="cond" style="font-size:16px;color:var(--muted)">4</span><span>Oregon</span><span>6-3</span><span style="color:var(--muted)">9-4</span></div><div class="strow"><span class="cond" style="font-size:16px;color:var(--muted)">5</span><span>USC</span><span>6-3</span><span style="color:var(--muted)">9-4</span></div>
+</div>
+<div class="box" style="padding:12px"><span class="lbl">Playoff picture</span><span style="font-size:14px;line-height:1.45">Iowa finished 10-2 and ranked 11th in the AP, Coaches and CFP committee polls after its 34-21 quarterfinal loss, so its playoff run is over.</span></div>
+</article>
+
+
+</div>
+
+<div class="col">
+<div class="lbl sec" style="padding-top:0">Pro teams</div>
+
+<article class="card">
+<div class="head"><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/kc.png" alt="" style="width:40px;height:40px"><div class="t"><h2 style="font-size:22px">Chiefs</h2><span class="s">10-5</span></div>
+<div class="res"><b class="W">W 20–9</b><span>Next: Today 7:00 PM</span></div></div>
+
+
+<div class="gd"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl" style="color:#FFCD00">Game day · what to watch</span><span style="font-size:12px;color:#C9CCD1">7:00 PM</span></div>
+<div class="wt dk"><span class="wl">Watch</span><a class="wc" href="https://www.peacocktv.com/watch/sports" target="_blank" rel="noopener"><i style="background:#5B2EFF"></i>Peacock</a></div>
+<ul><li><b>Matchup:</b> Chiefs (10-5) visit the Chargers (3-12) at SoFi Stadium in Inglewood, California, with KC still working toward a playoff berth.</li><li><b>Player to watch:</b> <span class="pl">Patrick Mahomes<span class="pn">QB 15</span></span> has 325 completions on 505 attempts this season, with 26 touchdowns and 9 interceptions.</li><li><b>Key stat:</b> <span class="pl">Kenneth Walker III<span class="pn">RB 9</span></span> has 1,169 rushing yards and 10 touchdowns, giving KC a strong ground option.</li></ul></div>
+
+
+<a href="#" class="bul" data-id="60f22f9dff" target="_blank" rel="noopener"><p><span class="pl">Harrison Butker<span class="pn">PK 7</span></span> is listed out for personal reasons and <span class="pl">Xavier Worthy<span class="pn">WR 1</span></span> is also out, thinning KC&#x27;s kicking and receiving options tonight.</p><span class="src"><span class="tag">Injury</span></span></a><a href="#" class="bul" data-id="4f30109281" target="_blank" rel="noopener"><p>A Chiefs win over the Chargers would clinch a playoff berth, so the stakes are real for a 10-5 team on the road.</p><span class="src"><span class="tag">Analysis</span></span></a>
+</article>
+
+<article class="card">
+<div class="head"><img class="logo" src="https://a.espncdn.com/i/teamlogos/nfl/500/sf.png" alt="" style="width:40px;height:40px"><div class="t"><h2 style="font-size:22px">49ers</h2><span class="s">13-2</span></div>
+<div class="res"><b class="L">L 9–20</b><span>Next: Tomorrow 3:25 PM</span></div></div>
+<div class="wt"><span class="wl">Watch</span><a class="wc" href="https://tv.youtube.com/" target="_blank" rel="noopener"><i style="background:#FF0033"></i>YouTube TV <span>Fox*</span></a><span class="wn">* regional, only if Des Moines gets it</span></div>
+
+
+<a href="#" class="bul" data-id="fbdd74c03a" target="_blank" rel="noopener"><p>Shanahan says <span class="pl">Christian McCaffrey<span class="pn">RB 23</span></span>&#x27;s kidney issue is week-to-week, so he won&#x27;t play against the Eagles and the backfield shifts.</p><span class="src"><span class="tag">Injury</span></span></a><a href="#" class="bul" data-id="a3d79c7cef" target="_blank" rel="noopener"><p>CBS Sports lists <span class="pl">Kaelon Black<span class="pn">RB 26</span></span> as San Francisco&#x27;s RB1 for Week 17, which means his first NFL start comes against Philadelphia.</p><span class="src"><span class="tag">Analysis</span></span></a>
+</article>
+
+<article class="card">
+<div class="head"><img class="logo" src="https://a.espncdn.com/i/teamlogos/nhl/500/nj.png" alt="" style="width:40px;height:40px"><div class="t"><h2 style="font-size:22px">Devils</h2><span class="s">27-15</span></div>
+<div class="res"><b class="L">L 1–3</b><span>Fri · Next: Today 8:00 PM</span></div></div>
+
+
+<div class="gd"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl" style="color:#FFCD00">Game day · what to watch</span><span style="font-size:12px;color:#C9CCD1">8:00 PM</span></div>
+<div class="wt dk"><span class="wl">Watch</span><a class="wc" href="https://www.espn.com/watch/" target="_blank" rel="noopener"><i style="background:#FFB800"></i>ESPN+</a></div>
+<ul><li><b>Matchup:</b> The Devils visit the Kings with New Jersey on a six-game skid, while Los Angeles arrives riding a win streak.</li><li><b>Player to watch:</b> <span class="pl">Jack Hughes<span class="pn">C 86</span></span> set up Timo Meier&#x27;s goal in Anaheim and is the Devils&#x27; main offensive driver to watch.</li><li><b>Key stat:</b> New Jersey has not won since December 20 and is 27-15 overall, so the streak is the story.</li></ul></div>
+
+
+<div class="box recap" style="gap:10px;padding:12px">
+<span class="lbl">Recap · L 1–3 at Ducks</span>
+<ul><li>Judd Caulfield tied it 1-1 at 8:04 of the third, then Tristan Luneau&#x27;s go-ahead goal came less than three minutes later.</li><li>Declan Chisholm&#x27;s early goal was waved off after Connor Brown was ruled for goaltender interference, and Leo Carlsson&#x27;s empty-netter sealed it.</li></ul>
+<div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #E3E1DA;padding-top:10px">
+<span class="lbl">Top performers</span>
+<div class="perf"><span><span class="pl">Timo Meier<span class="pn">RW 28</span></span></span><b>1G</b></div><div class="perf"><span><span class="pl">Jack Hughes<span class="pn">C 86</span></span></span><b>1A</b></div><div class="perf"><span><span class="pl">Connor Hellebuyck<span class="pn">G 37</span></span></span><b>18 saves</b></div>
+</div>
+</div>
+
+<a href="https://news.google.com/rss/articles/CBMidEFVX3lxTE9MUEVlVlRmNnJRYklnREdad1B2NnA0cnZCTnV5ZUdZMmFhODZmNWlqSUhtS0I0endIRU04NmZlQVpIMWhabVhFa21OUEVXVDk1NlUxS1pWZUxfMG5UMnRmNFpfVk9tTl9pMGpYU29lYjBuZ0Y0?oc=5" class="bul" data-id="67a6f24419" target="_blank" rel="noopener"><p><span class="pl">Anthony Mantha<span class="pn">RW 39</span></span> is out after a scary leg injury in Anaheim, a significant blow to the Devils&#x27; forward depth.</p><span class="src"><span class="tag">Injury</span>New Jersey Hockey Now · 7h</span></a><a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQcVpuTW8tSHctaGQxU1JUdFlFQmFGSFZSR29heTNjZ2xCQVhuNFBINmdWQzRBYzFoT2p0RHhFQlJ0SklRV2ZEMk1jdXdUSGpScnZlZVRLekRTNG5oNV9PTWRweC0yZDlnSzhUZzhzMnF5VU1lXzdROEVEQ1doVnNTSnBST2RSMHIyREdKNkZkeWdTdkw5Tm80eWJjUQ?oc=5" class="bul" data-id="72f19d61c1" target="_blank" rel="noopener"><p>Pucks and Pitchforks argues <span class="pl">Connor Hellebuyck<span class="pn">G 37</span></span> keeps losing games for New Jersey in the third period.</p><span class="src"><span class="tag">Opinion</span>Pucks and Pitchforks · 7h</span></a>
+</article>
+
+
+
+<div class="lbl sec">Games worth watching</div>
+<article class="card" style="gap:4px">
+
+<span class="lbl" style="color:var(--ink)">College Football</span>
+<div class="game"><div class="row"><span class="m">#5 Texas vs #4 Wake Forest</span><span class="tm">Today 3:00 PM</span></div><span class="w">Top-five Texas against a top-five Wake Forest, decided on ABC.</span><div class="wt"><span class="wl">Watch</span><a class="wc" href="https://tv.youtube.com/" target="_blank" rel="noopener"><i style="background:#FF0033"></i>YouTube TV <span>ABC</span></a></div></div><div class="game"><div class="row"><span class="m">#14 Oklahoma vs #25 Wisconsin</span><span class="tm">Today 11:00 AM</span></div><span class="w">Ranked Oklahoma visits Wisconsin in an early kickoff matchup.</span><div class="wt"><span class="wl">Watch</span><a class="wc" href="https://tv.youtube.com/" target="_blank" rel="noopener"><i style="background:#FF0033"></i>YouTube TV <span>ABC</span></a></div></div>
+
+<span class="lbl" style="color:var(--ink);padding-top:12px">NFL</span>
+<div class="game"><div class="row"><span class="m">Lions at Bears</span><span class="tm">Tomorrow 3:25 PM</span></div><span class="w">Lions at Bears with Jahmyr Gibbs cleared after precautionary sit.</span><div class="wt"><span class="wl">Watch</span><a class="wc" href="https://tv.youtube.com/" target="_blank" rel="noopener"><i style="background:#FF0033"></i>YouTube TV <span>Fox*</span></a><span class="wn">* regional, only if Des Moines gets it</span></div></div>
+
+<span class="lbl" style="color:var(--ink);padding-top:12px">NHL</span>
+<div class="game"><div class="row"><span class="m">Oilers at Red Wings</span><span class="tm">Today 2:30 PM</span></div><span class="w">Oilers visit Red Wings; strong matchup of high-scoring teams.</span><div class="wt"><span class="wl">Watch</span><a class="wc" href="https://www.espn.com/watch/" target="_blank" rel="noopener"><i style="background:#FFB800"></i>ESPN+</a></div></div><div class="game"><div class="row"><span class="m">Blues at Wild</span><span class="tm">Today 6:00 PM</span></div><span class="w">Wild at Blues, with Quinn Hughes coming off a two-goal game.</span><div class="wt"><span class="wl">Watch</span><a class="wc" href="https://www.espn.com/watch/" target="_blank" rel="noopener"><i style="background:#FFB800"></i>ESPN+</a></div></div>
+
+</article>
+
+</div>
+</div>
+
+<div class="cols">
+<div class="col">
+<div class="lbl sec">Around the leagues</div>
+<article class="card" style="padding:4px 16px;gap:0">
+<div class="lg"><span class="k">CFB</span><ul><li><a href="https://www.espn.com/college-football/story/_/id/50942123/sources-georgia-elijah-griffin-suffers-season-ending-injury" target="_blank" rel="noopener">Sources say Georgia DL <span class="pl">Elijah Griffin</span> likely suffered a season-ending lower-body injury, with further testing still needed.</a></li></ul></div><div class="lg"><span class="k">NFL</span><ul><li><a href="https://www.espn.com/nfl/story/_/id/50939693/rams-star-myles-garrett-knee-not-play-sunday-vs-bucs" target="_blank" rel="noopener">Rams star <span class="pl">Myles Garrett</span> (knee) will not play Sunday against Tampa Bay, coach Sean McVay announced Friday.</a></li><li><a href="https://www.espn.com/nfl/story/_/id/50940355/sourcesgiants-claim-carson-wentz-waivers-vikings" target="_blank" rel="noopener">Giants claimed <span class="pl">Carson Wentz</span> off waivers and sent <span class="pl">J.J. McCarthy</span> to injured reserve, so he must miss at least four games.</a></li></ul></div><div class="lg"><span class="k">NHL</span><ul><li><a href="http://www.espn.com/nhl/preview?gameId=401893056" target="_blank" rel="noopener">Stars bring losing streak into home matchup against the Blackhawks</a></li><li><a href="http://www.espn.com/nhl/preview?gameId=401893052" target="_blank" rel="noopener">Blue Jackets play the Bruins following Coyle&#x27;s 2-goal showing</a></li></ul></div>
+</article>
+</div>
+<div class="col">
+
+<div class="lbl sec">Catch up · off-peak</div>
+<article class="card" style="padding:4px 16px;gap:0">
+
+<details>
+<summary><div class="badge" style="background:#0B2341;color:#FFFFFF;width:36px;height:36px">PGA</div><span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><span class="cond" style="font-size:19px;font-weight:700;line-height:1.1">PGA Tour</span><span style="font-size:12px;color:var(--muted)">The American Express · 1/21 - 12:00 AM EST</span></span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6068" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div style="display:flex;flex-direction:column;padding:0 0 12px">
+
+<a href="#" class="bul" data-id="544e600054" target="_blank" rel="noopener"><p>Scheffler ties Tiger Woods with a fifth straight PGA Tour Player of the Year award, matching the legend&#x27;s run of the honor.</p><span class="src"><span class="tag">Report</span></span></a><a href="#" class="bul" data-id="8e22a99bcc" target="_blank" rel="noopener"><p>A Yahoo Sports column argues Justin Thomas&#x27;s shift from chasing wins to steady consistency is hurting the Tour&#x27;s appeal.</p><span class="src"><span class="tag">Opinion</span></span></a>
+<div class="bul"><p>Next: The Sentry · Jan 27</p></div>
+</div>
+</details>
+
+<details>
+<summary><img class="logo" src="https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png" alt="" style="width:36px;height:36px"><span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><span class="cond" style="font-size:19px;font-weight:700;line-height:1.1">Hawkeye Basketball</span><span style="font-size:12px;color:var(--muted)">10-4 · next: OSU at IOWA Jan 2</span></span>
+<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6068" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div style="display:flex;flex-direction:column;padding:0 0 12px">
+
+<a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxOOGRuZkx6TzlPY2RmeUJEMzBpRTVJc0FPSE1FOU5nTmRVR283Ym1RdXI5aEs3WkMtZkFIMzJGeTZpZDNlS1ExeWZQS3V4V08ybURJblNETnRUMDdiWUhheGhWZ013MEJXY2ZMdERYUl9CelB0T2VFX1dNTU1FTFFXUV9pRmlkaUxvMzhLSmFVVHhXUXNxa3g1aFg2V210Z2s?oc=5" class="bul" data-id="c2a1ace7f9" target="_blank" rel="noopener"><p>Yahoo&#x27;s &#x27;You&#x27;re Nuts&#x27; column asks what Ohio State must do to beat Iowa Saturday, making the road side of this matchup the focus.</p><span class="src"><span class="tag">Opinion</span>Yahoo Sports · 17h</span></a><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOWkFQaWJxZEFiTXFqczBSYVJOVW4zSWFFMDZKamxBcEl1ZU4xZ05xaE9jQXB0b1MzbVNtVzdJSnpOenFURmEtVklyWlBDdndEVWJvRkhFaVVncGdHR2Q2RTZwTERUNEphekRQWHJuSldzd3pRN2FfUDlYdElCaHRWNjhzZ1Y4Qll5dWVxcWJqbEFYWk5hMENmQ015LVgwV0xrbXJieQ?oc=5" class="bul" data-id="475ee4a887" target="_blank" rel="noopener"><p>Field Level Media frames this as defense-first Iowa hosting high-powered Ohio State, a clash of opposite styles that could decide the pace.</p><span class="src"><span class="tag">Analysis</span>Field Level Media · 11h</span></a>
+
+</div>
+</details>
+
+</article>
+
+
+
+<div class="lbl sec">Elsewhere in sports</div>
+<article class="card" style="padding:4px 16px;gap:0">
+<a class="ew" href="#" target="_blank" rel="noopener"><span class="sport" style="background:#3D4148">NHL</span><span style="font-size:14px;line-height:1.4">Lightning suspended Nikita Kucherov indefinitely without pay after his trade request, and the NHLPA filed a grievance on his behalf.</span></a>
+</article>
+
+</div>
+</div>
+
+<footer>
+<span>Summaries by Claude from 180 articles · tap any line for the source</span>
+<span>Next update today 12:00 PM CT</span>
+</footer>
+</div>
+<script>
+(function(){
+  var K='brief-seen', seen={}, first=false;
+  try{ var raw=localStorage.getItem(K); if(raw) seen=JSON.parse(raw); else first=true; }catch(e){ first=true; }
+  var els=document.querySelectorAll('.bul[data-id]'), n=0, now=Date.now();
+  els.forEach(function(el){ var id=el.getAttribute('data-id'); if(!seen[id]){ if(!first){el.classList.add('nw'); n++;} seen[id]=now; } });
+  if(n){ var c=document.getElementById('newc'); c.innerHTML=' · <span style="color:#2563EB;font-weight:600">'+n+' new</span> since last check'; }
+  for(var k in seen){ if(now-seen[k]>7*864e5) delete seen[k]; }
+  try{ localStorage.setItem(K, JSON.stringify(seen)); }catch(e){}
+})();
+</script>
+</body>
+</html>
